@@ -1,0 +1,20 @@
+name: Apodix
+
+# Runs the Apodix action on the cart demo, so the action itself is exercised on every pull request.
+on:
+  pull_request:
+    paths: ["action.yml", "action_scripts/**", "src/**", "demo/cart_fixed/**", ".github/workflows/apodix.yml"]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./
+        with:
+          project: demo/cart_fixed
