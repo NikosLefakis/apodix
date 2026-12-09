@@ -252,7 +252,7 @@ python3 -m venv .venv
 <section class="fits" id="fits" aria-labelledby="fits-title">
   <div class="wrap">
     <h2 class="section-title" id="fits-title" data-i18n="fits.title">Works where you already work.</h2>
-    <p class="section-lead" data-i18n="fits.lead">The command line and Claude Code work today. GitHub Actions is next and will share the same engine and verdicts.</p>
+    <p class="section-lead" data-i18n="fits.lead">The command line, Claude Code and GitHub Actions use the same engine and give the same verdicts.</p>
     <div class="fits-grid">
       <div class="fit">
         <h3>Claude Code</h3>
@@ -261,10 +261,10 @@ python3 -m venv .venv
       </div>
       <div class="fit">
         <h3>GitHub Actions</h3>
-        <p data-i18n="fits.b.p">Planned. Every pull request gets a proof table as a comment. Reviewers read verdicts instead of scrolling a diff.</p>
-        <code class="block">- uses: NikosLefakis/apodix@v0
+        <p data-i18n="fits.b.p">Available as a prototype, from the repository. Every pull request gets one comment with the proof table, kept up to date on each push. Reviewers read verdicts instead of scrolling a diff.</p>
+        <code class="block">- uses: NikosLefakis/apodix@main
   with:
-    issue: ${{ github.event.number }}</code>
+    project: .</code>
       </div>
       <div class="fit">
         <h3 data-i18n="fits.c.h">Command line</h3>

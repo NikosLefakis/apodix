@@ -1,6 +1,6 @@
 # Contributing to Apodix
 
-Thanks for helping. Apodix is a small prototype, so a good bug report is as valuable as a pull request.
+Thanks for helping. Apodix is a young project (version 0.1.0, not released yet), so a good bug report is as valuable as a pull request. The documentation is in English; the README also has a Greek translation (`README.el.md`).
 
 ## The one rule
 
@@ -32,22 +32,27 @@ Try it by hand:
 | Path | What it does |
 |---|---|
 | `src/apodix/criteria.py` | reads `- R1: ...` list items from markdown, with an optional `[in: func]` naming the code it is about |
+| `src/apodix/lock.py` | `criteria.lock`: fingerprints of the criteria, so a later edit to them is flagged |
 | `src/apodix/link.py` | finds tests marked `@pytest.mark.covers("R1")` |
 | `src/apodix/linecov.py` | pytest plugin that records which lines ran during the tests, and how many calls deep |
-| `src/apodix/plugin.py` | pytest plugin installed with Apodix: registers the `covers` marker, checks the changed code was imported |
+| `src/apodix/plugin.py` | pytest plugin installed with Apodix: registers the `covers` marker, checks the changed code was imported, and labels each failure an assertion or a crash |
 | `src/apodix/suggest.py`, `words.py` | suggests which tests cover which criteria by word matching (no model) |
 | `src/apodix/mutate.py` | makes broken versions of the executed code, one change each |
-| `src/apodix/runner.py` | runs pytest in a subprocess, on a scratch copy for each broken version |
-| `src/apodix/verify.py` | weighs the results (depth, function names) into one verdict per criterion |
-| `src/apodix/report.py`, `cli.py` | text, Markdown and JSON output, and the `verify`, `suggest`, `mcp` commands |
+| `src/apodix/runner.py` | runs pytest in a subprocess, on a scratch copy for each broken version; timeouts count as not tested |
+| `src/apodix/verify.py` | weighs the results (depth, function names, assertion or crash) into one verdict per criterion |
+| `src/apodix/report.py`, `cli.py` | text, Markdown and JSON output, and the `verify`, `suggest`, `lock`, `mcp` commands |
 | `src/apodix/mcp.py` | the MCP server (`verify_done`, `suggest_tests`) over stdio, no dependencies |
+| `action.yml`, `action_scripts/` | the GitHub Action that comments the report on pull requests |
+| `server.json`, `.github/workflows/release.yml` | MCP Registry description and the PyPI release workflow (see `docs/RELEASING.md`) |
+| `tools/calibrate.py` | compares scores with real tests and with the assertions removed (one project at a time) |
 | `demo/` | the cart project before and after the gaps were fixed |
 | `site/` | the landing page (plain HTML, CSS, JS; Greek strings in `js/i18n.js`) |
 
 ## Good places to start
 
-- **A new mutation operator** in `mutate.py` (for example swapping `and` and `or`, or dropping a `return`).
+- **A new mutation operator** in `mutate.py` (for example removing a `return`, or changing a slice bound; `and`/`or` swaps already exist).
   Add a test in `tests/test_mutate.py` that shows the description and that the result is valid Python.
+- **Another language.** TypeScript with Vitest or Jest is the most requested gap; open an issue first to agree on the design.
 - **Reading criteria from a GitHub issue** (checkboxes with IDs) next to the markdown reader in `criteria.py`.
 - **A way to tell the tool it is wrong.** Run it on a real project, then change a weight or the matching in `verify.py` / `suggest.py` and compare
   before and after on the same project.
@@ -59,8 +64,9 @@ Try it by hand:
 1. Keep it small and say what changed and why.
 2. Add or update a test. `tests/test_demo.py` shows the expected verdicts for the demos, so a change that
    moves them needs an explanation.
-3. Run `python -m pytest -q` locally. CI runs the same on Linux, macOS and Windows with Python 3.10 and 3.12.
-4. For the landing page, keep English in the HTML and Greek in `site/js/i18n.js` in the same change.
+3. Sign off each commit with `git commit -s` (see Licence below).
+4. Run `python -m pytest -q` locally. CI runs the same on Linux, macOS and Windows with Python 3.10 and 3.12.
+5. For the landing page, keep English in the HTML and Greek in `site/js/i18n.js` in the same change.
 
 ## Reporting a bug
 
