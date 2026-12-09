@@ -33,7 +33,11 @@ TOOLS = [
             "linked to each one with @pytest.mark.covers(\"R1\"), breaks the code on purpose, and reports each "
             "criterion as proven, unproven or missing. Call it before telling the user the task is finished. "
             "If the result is not 'Done.', fix what it lists and call it again. 'Proven' is a floor, not a goal: when the "
-            "answer says DONE but lists weak spots, close them with tests before you finish. Python and pytest only."
+            "answer says DONE but lists weak spots, close them with tests before you finish. On a real project, code the tests "
+            "merely pass through can make a criterion look unproven: when a report has a 'hint', check that the function it "
+            "names is the one the criterion is about, then add [in: that_function] at the end of the criterion. Never "
+            "reword, drop or narrow a criterion to get a better verdict; if the criteria are locked, that is flagged. "
+            "Python and pytest only."
         ),
         "inputSchema": {
             "type": "object",
