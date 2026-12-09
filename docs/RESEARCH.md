@@ -210,3 +210,23 @@ weight caught by an assertion. Same 12 criteria, same method as above:
   34 to 44% by assertion and python-tabulate (4 criteria) 30 to 68%, so those failures are classified as assertions
   and the 15% floor does not touch them. (Their stripped control is meaningless, since there is no bare `assert` to
   strip, and gives the same numbers as the real run.)
+
+### Whole flow over a real MCP session on python-semver (2026-12-09)
+
+`apodix mcp` started as a child process with stdin kept open (as a client does), `initialize`, `tools/list`, then
+`verify_done` on a scratch clone of python-semver (670 tests). Criteria written by me, as before.
+
+- The protocol part worked: the server answered, listed both tools and returned a report. `isError` was false.
+- **`apodix suggest`, first suggestion wrong for all 3 criteria.** "bumping the major version resets minor and patch" got
+  a subclass test (67%); "compare by precedence" got an `is_compatible` test (65%); "formats back to its string" got a
+  subclass test (85%) while the right test came second (75%). The right tests were in the top five each time. I marked
+  the tests by hand. `suggest` is a starting point to review, as the README already says; do not run `--apply` unchecked.
+- **Without `[in: ...]`: 0 of 3 proven** (55%, 31% and 42%). Survivors were dominated by `_deprecated.py` wrappers that
+  the tests pass through, the same noise the first trials found.
+- **The hint can point at the wrong function.** For R1 it named `bump_minor` (3 of 3 caught) because the criterion says
+  "minor", not `bump_major`. Following it blindly would judge the wrong code. The report now says to check the named
+  function is the right one, but the hint logic is unchanged.
+- **With `[in: bump_major]`, `[in: compare]`, `[in: __str__]`: 3 of 3 proven, in 5 seconds** (R1 100%, R2 74% with a
+  "weak spots" headline from `verify_done`). Naming the functions is what makes the result usable on a real project.
+  An agent has to be told to do it, so a skill or the tool description should say so (the tool description does not yet).
+- Not measured: a real agent doing this by itself in a Claude client.
