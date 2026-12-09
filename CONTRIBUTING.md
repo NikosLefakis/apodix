@@ -69,4 +69,7 @@ broken version is not always a bug: some changes cannot alter behavior, so say w
 
 ## Licence
 
-By contributing you agree that your work is released under the MIT licence of this project.
+By contributing you agree that your work is released under the MIT licence of this project. Sign off each commit
+(`git commit -s`) to confirm you wrote it or have the right to submit it, as in the
+[Developer Certificate of Origin](https://developercertificate.org/). There is no other agreement to sign, and the
+sign-off is not checked automatically yet.
