@@ -14,7 +14,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 _PACKAGE_PARENT = Path(__file__).resolve().parents[1]
-_IGNORE = shutil.ignore_patterns("__pycache__", ".pytest_cache", ".git", ".venv", "venv", "*.pyc")
+_IGNORE = shutil.ignore_patterns(
+    "__pycache__", ".pytest_cache", ".git", ".venv", "venv", "*.pyc",
+    # heavy folders that hold no project code; copied once per worker they would only slow the check down
+    "node_modules", ".tox", ".nox", ".mypy_cache", ".ruff_cache", "htmlcov", "dist", "build", "*.egg-info",
+)
 
 
 @dataclass(frozen=True)
@@ -23,9 +27,15 @@ class RunResult:
     output: str
     timed_out: bool = False
     loaded: bool = True  # False when the changed file was never imported by the tests
+    # True when pytest timed out or could not start: failing then says nothing about the tests, so it is
+    # never counted as a caught change (a slow or overloaded machine would otherwise "prove" anything)
+    inconclusive: bool = False
+    # True when at least one test failed on an assertion; False when it only crashed (the changed code raised)
+    asserted: bool = False
 
 
 NOT_LOADED = "APODIX_NOT_LOADED"
+MUTANT_TIMEOUT = 30  # seconds one changed copy may take
 
 
 def run_pytest(
@@ -58,11 +68,13 @@ def run_pytest(
             encoding="utf-8", errors="replace", timeout=timeout,
         )
     except subprocess.TimeoutExpired:
-        return RunResult(False, f"pytest did not finish within {timeout:.0f} seconds", True)
+        return RunResult(False, f"pytest did not finish within {timeout:.0f} seconds", True, inconclusive=True)
     except OSError as exc:
-        return RunResult(False, f"could not start {sys.executable}: {exc}")
+        return RunResult(False, f"could not start {sys.executable}: {exc}", inconclusive=True)
     output = done.stdout + done.stderr
-    return RunResult(done.returncode == 0, output, loaded=NOT_LOADED not in output)
+    kinds = re.search(r"APODIX_KINDS assertion=(\d+) crash=(\d+)", output)
+    return RunResult(done.returncode == 0, output, loaded=NOT_LOADED not in output,
+                     asserted=bool(kinds and int(kinds.group(1)) > 0))
 
 
 def import_root(copy: Path, file: Path) -> Path:
@@ -115,7 +127,7 @@ class MutantRunner:
             original = self._original(rel, copy)
             target.write_text(mutated_source, encoding="utf-8")
             try:
-                return run_pytest(copy, args, timeout=30, first_on_path=import_root(copy, target), expect_loaded=target)
+                return run_pytest(copy, args, timeout=MUTANT_TIMEOUT, first_on_path=import_root(copy, target), expect_loaded=target)
             finally:
                 target.write_bytes(original)
         finally:
@@ -123,9 +135,12 @@ class MutantRunner:
 
 
 def count_tests(output: str) -> tuple[int, int]:
-    """(total, passed) from pytest's -q summary line."""
+    """(total, passed) from pytest's -q summary line, the last line that ends in "in 1.23s".
+    Looking only at that line keeps a test's own printed "3 passed" or a failure message from being counted."""
+    summary = next((line for line in reversed(output.splitlines()) if re.search(r"\bin [\d.]+s\b", line)), output)
+
     def grab(word: str) -> int:
-        match = re.search(rf"(\d+) {word}", output)
+        match = re.search(rf"(\d+) {word}", summary)
         return int(match.group(1)) if match else 0
 
     passed = grab("passed")
