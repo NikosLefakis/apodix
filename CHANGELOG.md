@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (not released yet)
+## 0.1.0 — 2026-12-09
 
 First version meant for other people. Compared with the 0.0.1 prototype:
 

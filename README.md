@@ -19,8 +19,7 @@ criterion it reports one of three verdicts:
 
 ![Apodix checking the demo cart: 1 of 3 criteria proven, so the work is not done yet](https://raw.githubusercontent.com/NikosLefakis/apodix/main/docs/demo.svg)
 
-**Status: version 0.1.0, not released yet.** Python + pytest only. Not published to PyPI or the MCP Registry yet,
-so install it from this repository (below). Expect rough edges: see [Known limits](#known-limits).
+**Version 0.1.0 is released** on [PyPI](https://pypi.org/project/apodix/) and the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.NikosLefakis%2Fapodix). Python + pytest only. Expect rough edges: see [Known limits](#known-limits).
 
 ## Try it
 
@@ -29,7 +28,7 @@ macOS and Linux:
 ```bash
 git clone https://github.com/NikosLefakis/apodix && cd apodix
 python3 -m venv .venv
-.venv/bin/python -m pip install -e .
+.venv/bin/python -m pip install apodix
 .venv/bin/apodix verify demo/cart        # 1 of 3 proven. Not done yet.   (exit code 1)
 .venv/bin/apodix verify demo/cart_fixed  # 3 of 3 proven. Done.           (exit code 0)
 ```
@@ -39,7 +38,7 @@ Windows (PowerShell):
 ```powershell
 git clone https://github.com/NikosLefakis/apodix; cd apodix
 py -3.12 -m venv .venv
-.venv\Scripts\python -m pip install -e .
+.venv\Scripts\python -m pip install apodix
 .venv\Scripts\apodix verify demo\cart        # 1 of 3 proven. Not done yet.   (exit code 1)
 .venv\Scripts\apodix verify demo\cart_fixed  # 3 of 3 proven. Done.           (exit code 0)
 ```

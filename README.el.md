@@ -18,8 +18,7 @@
 
 ![Το Apodix ελέγχει το demo cart: 1 από 3 κριτήρια αποδεδειγμένα, άρα η δουλειά δεν έχει τελειώσει](https://raw.githubusercontent.com/NikosLefakis/apodix/main/docs/demo.svg)
 
-**Κατάσταση: έκδοση 0.1.0, δεν έχει κυκλοφορήσει ακόμα.** Μόνο Python + pytest. Δεν είναι δημοσιευμένο στο PyPI ή στο
-MCP Registry, οπότε εγκαθίσταται από αυτό το repository (παρακάτω). Περίμενε ατέλειες: δες τους
+**Η έκδοση 0.1.0 κυκλοφόρησε** στο [PyPI](https://pypi.org/project/apodix/) και στο [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.NikosLefakis%2Fapodix). Μόνο Python + pytest. Περίμενε ατέλειες: δες τους
 [Γνωστούς περιορισμούς](#γνωστοί-περιορισμοί).
 
 ## Δοκίμασέ το
@@ -29,7 +28,7 @@ macOS και Linux:
 ```bash
 git clone https://github.com/NikosLefakis/apodix && cd apodix
 python3 -m venv .venv
-.venv/bin/python -m pip install -e .
+.venv/bin/python -m pip install apodix
 .venv/bin/apodix verify demo/cart        # 1 από 3 proven. Δεν έχει τελειώσει.   (exit code 1)
 .venv/bin/apodix verify demo/cart_fixed  # 3 από 3 proven. Τελείωσε.             (exit code 0)
 ```
@@ -39,7 +38,7 @@ Windows (PowerShell):
 ```powershell
 git clone https://github.com/NikosLefakis/apodix; cd apodix
 py -3.12 -m venv .venv
-.venv\Scripts\python -m pip install -e .
+.venv\Scripts\python -m pip install apodix
 .venv\Scripts\apodix verify demo\cart        # 1 από 3 proven. Δεν έχει τελειώσει.   (exit code 1)
 .venv\Scripts\apodix verify demo\cart_fixed  # 3 από 3 proven. Τελείωσε.             (exit code 0)
 ```
@@ -152,7 +151,7 @@ claude mcp add apodix -- apodix mcp
 Έχει τρέξει μία φορά μέσα στο Claude Code Desktop και μέσω σεναρίου stdio σε πραγματικό project (δες
 `docs/RESEARCH.md`)· δεν χρησιμοποιείται ακόμα καθημερινά. Ένας έλεγχος μπορεί να πάρει από δευτερόλεπτα έως λεπτά·
 χαμήλωσε το `max_mutants` (προεπιλογή 60 για τον agent) αν ο client κάνει timeout. Το repository περιέχει το `server.json`
-που χρειάζεται το MCP Registry, αλλά ο server δεν είναι δημοσιευμένος εκεί ακόμα.
+που χρειάζεται το MCP Registry· ο server είναι δημοσιευμένος ως `io.github.NikosLefakis/apodix`.
 
 ## Γνωστοί περιορισμοί
 
