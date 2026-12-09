@@ -6,6 +6,8 @@
 
 > "Done" is not proof.
 
+<!-- mcp-name: io.github.NikosLefakis/apodix -->
+
 Apodix checks the work your AI coding agent says it finished. For every acceptance
 criterion it reports one of three verdicts:
 
@@ -13,11 +15,22 @@ criterion it reports one of three verdicts:
 - **Unproven**: tests exist, but they still pass when the code is broken.
 - **Missing**: no test is linked to the requirement.
 
-![Apodix checking the demo cart: 1 of 3 criteria proven, so the work is not done yet](docs/demo.svg)
+![Apodix checking the demo cart: 1 of 3 criteria proven, so the work is not done yet](https://raw.githubusercontent.com/NikosLefakis/apodix/main/docs/demo.svg)
 
 **Status: working prototype.** Python + pytest only. Not published to PyPI yet.
 
 ## Try it
+
+macOS and Linux:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
+.venv/bin/apodix verify demo/cart        # 1 of 3 proven. Not done yet.   (exit code 1)
+.venv/bin/apodix verify demo/cart_fixed  # 3 of 3 proven. Done.           (exit code 0)
+```
+
+Windows (PowerShell), with the explanation of each step:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -49,7 +62,9 @@ Other formats: `--format md` (PR comment), `--format json`. Run the prototype's 
 5. Scores the criterion by weight. A change in code the test calls directly counts fully, one call deeper counts
    half, and so on. A change inside a function whose name shares a word with the criterion counts three times
    more. A criterion is **proven** when at least 60% of the weight is caught (`--min-score` changes this).
-   The verdict comes from running code, never from a model's opinion.
+   A criterion also needs at least 15% of the weight caught by a failed assertion, so tests that only run the code and
+   check nothing cannot earn **proven** by making the code crash. The verdict comes from running code, never from a
+   model's opinion.
 
 ### Tell it which functions a criterion is about
 
@@ -67,6 +82,44 @@ at the end of the criterion and only those are changed:
 .venv\Scripts\apodix suggest demo\cart                  # list likely tests per criterion (word matching, no model)
 .venv\Scripts\apodix suggest . --apply --apply-min 0.5   # write the strongest markers into the test files, then review the diff
 ```
+
+### Lock the criteria
+
+```powershell
+.venv\Scripts\apodix lock demo\cart     # writes criteria.lock, commit it
+```
+
+Once `criteria.lock` exists, `apodix verify` answers "Not done yet" when a criterion was reworded, added, dropped or
+narrowed with `[in: ...]`, even if every test is green, and says which one. If you changed them on purpose, run
+`apodix lock` again and the change shows in the diff. It makes a silent edit visible to a reviewer or CI. It does not
+stop an agent with a shell from running `apodix lock` itself, which is why the MCP server has no lock tool.
+
+### Check every pull request (GitHub Action)
+
+```yaml
+# .github/workflows/apodix.yml
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write      # lets the action post and update its comment
+jobs:
+  apodix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python -m pip install -r requirements.txt   # your project's own dependencies and pytest
+      - uses: NikosLefakis/apodix@main
+        with:
+          project: .
+```
+
+The action installs Apodix from this repository, runs `apodix verify` with the `python` your earlier steps use (it does not switch Python unless you pass `python-version`), writes the
+report to the job summary, and keeps **one** comment on the pull request up to date (it updates it instead of adding a
+new one each push). The job fails when the work is not done; set `fail-on-unproven: "false"` to only report.
+Other inputs: `criteria`, `min-score`, `max-mutants`, `python-version`, `comment`. Pull requests from forks get a
+read-only token, so there the report stays in the job summary. Your project's dependencies must already be installed:
+the action only installs Apodix and pytest. It is not published to the Marketplace and there is no release tag yet, so
+use `@main` for now, and pin a commit SHA if the repository matters to you.
 
 ### Let the agent check its own work (MCP)
 
@@ -93,13 +146,24 @@ real server process. It is not in daily use yet. A check can take a minute or mo
 - Speed: every change runs the linked tests in a new process. `--max-mutants` (default 150) keeps the changes
   nearest to the tests first and spreads the rest.
 
+## Security
+
+- Apodix **runs the project's code**: pytest imports `conftest.py` and your modules, and it does so in the folder you
+  point it at (also when an agent passes `project` to the MCP tool). Only run it on projects you trust.
+- Checks run on temporary copies of the project (the whole folder, except `.git`, virtual environments and build
+  folders), which are deleted afterwards. A `.env` file in the project is copied too.
+- The verdict trusts files the agent can edit: `criteria.md`, the `covers` markers and `[in: ...]`. Lock the criteria
+  (see above) so edits to them are flagged. The report shows which functions an `[in: ...]` limited the check to; the
+  markers are not locked, so review them in the diff.
+- A change whose tests time out or cannot start is never counted as caught.
+
 ## Layout
 
-- `src/apodix/` the tool: `criteria`, `link`, `suggest`, `words`, `mutate`, `linecov`, `plugin`, `runner`, `verify`, `report`, `mcp`, `cli`
+- `src/apodix/` the tool: `criteria`, `lock`, `link`, `suggest`, `words`, `mutate`, `linecov`, `plugin`, `runner`, `verify`, `report`, `mcp`, `cli`
 - `demo/cart/` a cart discount where the agent's "done" claim does not hold up
 - `demo/cart_fixed/` the same project after the gaps were fixed
 - `tests/` tests for Apodix itself
-- `.github/` CI (Linux, macOS, Windows, Python 3.10 and 3.12), issue and PR templates, landing page deploy
+- `action.yml` + `action_scripts/` the GitHub Action, `.github/` CI (Linux, macOS, Windows, Python 3.10 and 3.12), issue and PR templates, landing page deploy
 - `docs/demo.svg` the animated demo above, rebuilt from the real output with `python tools/make_demo_svg.py`
 - `site/index.html` landing page, `brand/` logo and brand guidelines, `docs/RESEARCH.md` market notes
 

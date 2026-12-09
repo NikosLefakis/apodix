@@ -1,21 +1,47 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "apodix"
-version = "0.0.1"
+dynamic = ["version"]
 description = "Checks that an AI agent's claim of 'done' is backed by tests that would notice if the code were wrong."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Nikos Lefakis" }]
 requires-python = ">=3.10"
 dependencies = ["pytest>=7"]
+keywords = [
+    "ai-agents", "mcp", "model-context-protocol", "mutation-testing", "pytest",
+    "acceptance-criteria", "testing", "claude-code", "code-verification",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://nikoslefakis.github.io/apodix/"
+Repository = "https://github.com/NikosLefakis/apodix"
+Issues = "https://github.com/NikosLefakis/apodix/issues"
 
 [project.scripts]
 apodix = "apodix.cli:main"
 
 [project.entry-points.pytest11]
 apodix = "apodix.plugin"
+
+[tool.setuptools.dynamic]
+version = { attr = "apodix.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
