@@ -1,6 +1,7 @@
 # Apodix
 
 [![CI](https://github.com/NikosLefakis/apodix/actions/workflows/ci.yml/badge.svg)](https://github.com/NikosLefakis/apodix/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/apodix.svg)](https://pypi.org/project/apodix/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2447F5.svg)](https://github.com/NikosLefakis/apodix/blob/main/LICENSE)
 [![Landing page](https://img.shields.io/badge/site-nikoslefakis.github.io%2Fapodix-101A33.svg)](https://nikoslefakis.github.io/apodix/)
 
@@ -10,8 +11,9 @@ English · [Ελληνικά](https://github.com/NikosLefakis/apodix/blob/main/R
 
 <!-- mcp-name: io.github.NikosLefakis/apodix -->
 
-Apodix checks the work your AI coding agent says it finished. For every acceptance
-criterion it reports one of three verdicts:
+This is the official [Apodix GitHub repository](https://github.com/NikosLefakis/apodix), an open-source tool by Nikos Lefakis.
+Apodix verifies AI-generated Python changes by checking whether pytest tests protect each
+acceptance criterion. It returns one of three verdicts:
 
 - **Proven**: the linked tests pass, and they fail when Apodix breaks the matching code on purpose.
 - **Unproven**: tests exist, but they still pass when the code is broken.
@@ -118,7 +120,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python -m pip install -r requirements.txt   # your project's own dependencies and pytest
-      - uses: NikosLefakis/apodix@main
+      - uses: NikosLefakis/apodix@v0.1.0
         with:
           project: .
 ```
@@ -129,8 +131,7 @@ comment on the pull request up to date (it updates it instead of adding a new on
 work is not done; set `fail-on-unproven: "false"` to only report. Other inputs: `criteria`, `min-score`,
 `max-mutants`, `python-version`, `comment`. Pull requests from forks get a read-only token, so there the report stays
 in the job summary. Your project's dependencies must already be installed: the action only installs Apodix and
-pytest. It is not published to the Marketplace and there is no release tag yet, so use `@main` for now, and pin a
-commit SHA if the repository matters to you. It has been tested with a stub of the GitHub CLI and on the cart demo
+pytest. It is not published to the Marketplace. Use the released `@v0.1.0` tag, or pin a full commit SHA for repeatable builds. It has been tested with a stub of the GitHub CLI and on the cart demo
 locally, not yet on a real runner.
 
 ### Let the agent check its own work (MCP)
@@ -147,8 +148,7 @@ narrow a criterion to get a better verdict. The server speaks MCP over stdio wit
 
 It has been run inside Claude Code Desktop once and through a scripted stdio session on a real project (see
 `docs/RESEARCH.md`); it is not in daily use yet. A check can take from seconds to minutes; lower `max_mutants`
-(default 60 for the agent) if your client times out. The repository contains the `server.json` the MCP Registry
-needs, but the server is not published there yet.
+(default 60 for the agent) if your client times out. The repository contains the `server.json` used by the [published MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.NikosLefakis%2Fapodix).
 
 ## Known limits
 

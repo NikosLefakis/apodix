@@ -120,7 +120,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python -m pip install -r requirements.txt   # τα δικά σου dependencies και το pytest
-      - uses: NikosLefakis/apodix@main
+      - uses: NikosLefakis/apodix@v0.1.0
         with:
           project: .
 ```
@@ -131,8 +131,7 @@ jobs:
 όταν η δουλειά δεν έχει τελειώσει· με `fail-on-unproven: "false"` απλώς αναφέρει. Άλλα inputs: `criteria`,
 `min-score`, `max-mutants`, `python-version`, `comment`. Τα pull requests από forks έχουν token μόνο για ανάγνωση, οπότε
 εκεί η αναφορά μένει στο job summary. Τα dependencies του project πρέπει να είναι ήδη εγκατεστημένα: το action
-εγκαθιστά μόνο το Apodix και το pytest. Δεν είναι στο Marketplace και δεν υπάρχει ακόμα release tag, άρα χρησιμοποίησε
-`@main`, και κλείδωσε ένα commit SHA αν σε νοιάζει το repository. Έχει δοκιμαστεί με stub του GitHub CLI και στο
+εγκαθιστά μόνο το Apodix και το pytest. Δεν είναι στο Marketplace. Χρησιμοποίησε το διαθέσιμο tag `@v0.1.0` ή κλείδωσε ένα πλήρες commit SHA για επαναλήψιμα builds. Έχει δοκιμαστεί με stub του GitHub CLI και στο
 demo cart τοπικά, όχι ακόμα σε πραγματικό runner.
 
 ### Άσε τον agent να ελέγχει τη δική του δουλειά (MCP)

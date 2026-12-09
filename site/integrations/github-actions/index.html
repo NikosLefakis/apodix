@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify AI Coding Changes in GitHub Actions | Apodix</title>
+<meta name="description" content="Run Apodix in GitHub Actions to check whether pytest tests protect acceptance criteria on each pull request. Add a report to the job summary and PR.">
+<link rel="canonical" href="https://nikoslefakis.github.io/apodix/integrations/github-actions/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Apodix"><meta property="og:title" content="Verify AI Coding Changes in GitHub Actions"><meta property="og:description" content="Add Apodix acceptance-criteria verification to a GitHub Actions pull request workflow."><meta property="og:url" content="https://nikoslefakis.github.io/apodix/integrations/github-actions/"><meta property="og:image" content="https://nikoslefakis.github.io/apodix/assets/social-preview.png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../css/content.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Verify AI Coding Changes in GitHub Actions","description":"Use Apodix to test acceptance-criteria coverage on pull requests.","author":{"@type":"Person","name":"Nikos Lefakis"},"publisher":{"@type":"Organization","name":"Apodix"},"mainEntityOfPage":"https://nikoslefakis.github.io/apodix/integrations/github-actions/","datePublished":"2026-12-09","dateModified":"2026-12-09"}</script></head>
+<body><header class="top"><div class="wrap nav"><a href="../../" aria-label="Apodix home"><img class="logo" src="../../assets/logo-horizontal.svg" alt="Apodix"></a><nav class="navlinks"><a href="../../#how">How it works</a><a href="../../#install">Install</a><a href="https://github.com/NikosLefakis/apodix">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="../../">Apodix</a> / Integrations / GitHub Actions</div><article><span class="pill">GITHUB ACTIONS · PULL REQUESTS · PYTEST</span><h1>Verify AI coding changes in GitHub Actions</h1><p class="intro">Run Apodix in your pull request workflow to check whether tests protect the acceptance criteria behind a code change. The action writes its evidence report to the job summary and can keep one comment updated on the pull request.</p>
+<h2>Requirements</h2><p>Use a Python project with pytest and an Apodix <code>criteria.md</code> file. Install your project's dependencies before running the action. Apodix installs itself and pytest, but it does not install every dependency your project needs.</p>
+<h2>Add the action to your workflow</h2><p>Create <code>.github/workflows/apodix.yml</code>:</p><pre class="code">name: Verify acceptance criteria
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  apodix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python -m pip install -r requirements.txt
+      - uses: NikosLefakis/apodix@main
+        with:
+          project: .</pre><p>The action uses the Python interpreter and dependencies installed by earlier steps unless you provide its <code>python-version</code> input. It can fail the job when criteria remain unproven or missing; set <code>fail-on-unproven: "false"</code> to report without failing.</p>
+<div class="callout"><strong>Pinning:</strong> The GitHub Action is currently used from the repository’s <code>main</code> branch and is not published to the GitHub Marketplace. For repeatable workflows, pin it to a commit SHA and update that pin deliberately.</div>
+<h2>Read the report</h2><p>Apodix checks marked tests by changing relevant code in a scratch copy and rerunning them. The Markdown report appears in the Actions job summary. With <code>pull-requests: write</code>, the action also posts one comment that it updates on subsequent pushes. Pull requests from forks receive a read-only token, so the report remains in the job summary there.</p>
+<h2>Understand the result</h2><p>Proven means the linked tests catch enough relevant changes under the configured score. Unproven means the test evidence is weak; missing means no test is linked to that criterion. These results measure whether tests guard stated requirements, not whether the entire application is correct.</p>
+<div class="cta">See <a href="../../guides/verify-ai-generated-code/">how Apodix verifies AI-generated code</a>, or install the package from <a href="https://pypi.org/project/apodix/">PyPI</a>.</div></article></main><footer class="footer"><div class="wrap"><span>Apodix · Open source · MIT License</span><span><a href="https://github.com/NikosLefakis/apodix">GitHub</a> · <a href="../../">Home</a></span></div></footer></body></html>
