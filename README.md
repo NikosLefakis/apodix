@@ -68,6 +68,8 @@ Apodix's own tests run with `python -m pytest` (about a minute, they run the dem
 
 The verdict comes from running code, never from a model's opinion.
 
+On your own project, `apodix init` creates a starter `criteria.md` (it never overwrites one) and prints the next steps.
+
 ### Tell it which functions a criterion is about
 
 By default Apodix guesses from the call depth and the function names. On a real project that guess is often noisy

@@ -40,6 +40,9 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="write @pytest.mark.covers markers for the strongest matches into your test files (review the diff)")
     s.add_argument("--apply-min", type=float, default=0.5, help="weakest match --apply may write (default: 0.5)")
 
+    i = sub.add_parser("init", help="create a starter criteria.md and show the next steps")
+    i.add_argument("project", type=Path, nargs="?", default=Path("."), help="project directory (default: current folder)")
+
     k = sub.add_parser("lock", help="record the current criteria in criteria.lock, so later changes to them are flagged")
     k.add_argument("project", type=Path)
     k.add_argument("--criteria", type=Path, help="criteria file (default: PROJECT/criteria.md)")
@@ -65,6 +68,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "lock":
         return _lock(args)
 
+    if args.command == "init":
+        return _init(args)
+
     if not args.project.is_dir():
         print(f"error: {args.project} is not a directory", file=sys.stderr)
         return 2
@@ -84,6 +90,37 @@ def main(argv: list[str] | None = None) -> int:
         color = sys.stdout.isatty() and not args.no_color and "NO_COLOR" not in os.environ
         print(render_text(report, color))
     return 0 if report.done else 1
+
+
+CRITERIA_TEMPLATE = """# Acceptance criteria
+
+<!-- One requirement per line: "- R1: what must be true". Keep each one checkable by a test.
+     Optional: name the code it is about at the end, "- R2: ... [in: function_name]". -->
+
+- R1: describe the first requirement here
+"""
+
+
+def _init(args) -> int:
+    project = args.project
+    if not project.is_dir():
+        print(f"error: {project} is not a directory", file=sys.stderr)
+        return 2
+    path = project / "criteria.md"
+    if path.exists():
+        print(f"{path} already exists, left unchanged.")
+    else:
+        path.write_text(CRITERIA_TEMPLATE, encoding="utf-8")
+        print(f"Created {path}.")
+    print(f"""
+Next:
+  1. Write your acceptance criteria in {path.name} (one "- R1: ..." line each).
+  2. Link the tests that prove each one: add @pytest.mark.covers("R1") above them,
+     or run `apodix suggest {project}` and review what it proposes.
+  3. Run `apodix verify {project}`.
+  4. Optional: `apodix lock {project}` so later edits to the criteria are flagged,
+     and `claude mcp add apodix -- apodix mcp` so your agent can run the check itself.""")
+    return 0
 
 
 def _lock(args) -> int:
