@@ -13,6 +13,7 @@ First version meant for other people. Compared with the 0.0.1 prototype:
 - The report shows which functions an `[in: ...]` limited the check to.
 - Test counts are read from pytest's last summary line only. Heavy folders (`node_modules`, `dist`, `build`, caches)
   are left out of the working copies.
+- `apodix init` creates a starter `criteria.md` and prints the next steps.
 - **GitHub Action** (`action.yml`) that posts and updates one pull request comment.
 - MCP server: `verify_done` and `suggest_tests` over stdio. Pings are answered during long checks.
 - The `verify_done` description tells agents to check a hint before adding `[in: ...]` and never to reword, drop or narrow a criterion.
