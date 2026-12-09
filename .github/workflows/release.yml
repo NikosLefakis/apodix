@@ -2,7 +2,7 @@ name: Release
 
 # Publishes to PyPI when a version tag such as v0.1.0 is pushed. It uses PyPI trusted publishing (no token stored
 # in GitHub): on PyPI, add a "pending publisher" for project apodix, owner NikosLefakis, repository apodix,
-# workflow release.yml, environment pypi. See RELEASING.md.
+# workflow release.yml, environment pypi. See docs/RELEASING.md.
 on:
   push:
     tags: ["v*"]
