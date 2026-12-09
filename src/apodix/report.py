@@ -34,6 +34,10 @@ def render_text(report: Report, color: bool = False) -> str:
         out.append(_paint(f"Ran {report.tests_total} tests, all passing", "dim", color))
     else:
         out.append(_paint(f"Ran {report.tests_total} tests, {report.tests_total - report.tests_passed} failing", "dim", color))
+    for problem in report.lock_problems:
+        out.append(_paint(f"! The criteria changed since they were locked: {problem}", UNPROVEN, color))
+    if report.lock_problems:
+        out.append(_paint("  If the change is intended, review it and run `apodix lock` again.", "dim", color))
     out.append("")
 
     for r in report.results:
@@ -48,6 +52,8 @@ def render_text(report: Report, color: bool = False) -> str:
             out.append(_paint(f"    …and {len(r.survived) - 3} more survived", "dim", color))
         if r.hint:
             out.append(_paint(f"    hint: {r.hint}", "dim", color))
+        if r.scope:
+            out.append(_paint(f"    scope: only {', '.join(r.scope)} was judged (named with [in: ...]; check it is the right code)", "dim", color))
         if r.tests:
             out.append(_paint(f"    tests: {', '.join(r.tests)}", "dim", color))
     out += ["", _paint(_summary(report), "bold", color)]
@@ -64,8 +70,11 @@ def render_markdown(report: Report) -> str:
             evidence += f" Survived: {_where(r.survived[0])}."
         if r.hint:
             evidence += f" Hint: {r.hint}"
+        if r.scope:
+            evidence += f" Scope: only {', '.join(r.scope)} was judged."
         rows.append(f"| **{r.id}** {r.text} | {_ICON[r.verdict]} {_LABEL[r.verdict]} | {evidence} |")
-    return "\n".join([f"### Apodix: {_summary(report)}", "", *rows])
+    warnings = [f"> **Criteria changed since they were locked:** {p}" for p in report.lock_problems]
+    return "\n".join([f"### Apodix: {_summary(report)}", "", *warnings, *([""] if warnings else []), *rows])
 
 
 def render_json(report: Report) -> str:

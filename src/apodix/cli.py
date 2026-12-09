@@ -40,6 +40,10 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="write @pytest.mark.covers markers for the strongest matches into your test files (review the diff)")
     s.add_argument("--apply-min", type=float, default=0.5, help="weakest match --apply may write (default: 0.5)")
 
+    k = sub.add_parser("lock", help="record the current criteria in criteria.lock, so later changes to them are flagged")
+    k.add_argument("project", type=Path)
+    k.add_argument("--criteria", type=Path, help="criteria file (default: PROJECT/criteria.md)")
+
     sub.add_parser("mcp", help="run as an MCP server over stdio, so an agent can call verify_done")
     return parser
 
@@ -57,6 +61,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "suggest":
         return _suggest(args)
+
+    if args.command == "lock":
+        return _lock(args)
 
     if not args.project.is_dir():
         print(f"error: {args.project} is not a directory", file=sys.stderr)
@@ -77,6 +84,21 @@ def main(argv: list[str] | None = None) -> int:
         color = sys.stdout.isatty() and not args.no_color and "NO_COLOR" not in os.environ
         print(render_text(report, color))
     return 0 if report.done else 1
+
+
+def _lock(args) -> int:
+    from .criteria import load_criteria
+    from .lock import write_lock
+
+    criteria_path = (args.criteria or args.project / "criteria.md").resolve()
+    try:
+        criteria = load_criteria(criteria_path)
+    except (ValueError, FileNotFoundError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    path = write_lock(criteria_path, criteria)
+    print(f"Locked {len(criteria)} criteria in {path}. Commit it: verify now flags any change to them.")
+    return 0
 
 
 def _suggest(args) -> int:

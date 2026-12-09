@@ -131,3 +131,82 @@ the result afterwards by running `apodix verify` on the same folder.
   cause is not confirmed.
 - The agent's shell had no `python` on PATH, so it could not run `pytest` directly. That is an environment detail, but it
   shows why the MCP tool matters: it runs with the interpreter Apodix was installed in.
+
+## Calibrating the 60% bar (2026-12-09)
+
+Question: does 60% separate tests that check behavior from tests that only run the code? Method: score each criterion
+twice with `tools/calibrate.py`: with the project's real tests, and with the same tests after every `assert` is
+replaced by a bare expression (the code still runs, nothing is checked). The second score is what crash-only
+detection earns. A good bar sits between the two. `--min-score 0` was used so every score is visible.
+
+I wrote the criteria and linked whole test files (or classes) to them, so these numbers say how the scoring
+behaves, not how good the projects' tests are. At most 150 changes per criterion were tried.
+
+| Project | Criterion (my wording) | Real tests | Without asserts |
+|---|---|---|---|
+| demo/cart_fixed | R1 discount over 100 | 91% | 0% |
+| | R2 excluded items | 82% | 0% |
+| | R3 empty promo code | 75% | 50% |
+| humanize | naturalsize | 97% | 14% |
+| | intcomma | 79% | 25% |
+| | ordinal | 88% | 13% |
+| | natural_list | 95% | 25% |
+| | apnumber | 93% | 36% |
+| python-semver | bump resets lower parts | 74% | 40% |
+| | compare by precedence | 69% | 32% |
+| | format to string | 58% | 26% |
+| | match expression | 68% | 42% |
+
+What it shows:
+
+- Across these 12 criteria, assertion-free tests scored 0 to 50% and real tests 58 to 97%. The gap is real but narrow
+  at the edges (50% against 58%). 60% sits above every assertion-free score and above one real score
+  (semver "format", 58%, four tests, 83 changes). A bar near 55% would have separated this sample perfectly. 12 criteria
+  from 3 projects is too little to move the default, so it stays at 60%.
+- Crash-only detection reaches 50% on its own (cart R3: dropping a `not` makes the code raise). Part of any score is
+  "the code crashed", not "a test noticed a wrong value". Idea to test next: count a change as caught only when the
+  test failed on an assertion, and report crashes separately.
+- python-tabulate (4 criteria, real 45 to 84%) and python-slugify (3 criteria, real 64 to 69%) could not be used for
+  this control: their tests assert through helper functions and `unittest` methods, not bare `assert`, so stripping
+  changed nothing. Their real scores are only extra evidence that scores spread across 45 to 84%.
+- A first run printed the real and assertion-free columns swapped for humanize. Cause: two copies of the harness
+  were running in the same project folder, one rewriting the test files while the other ran. Rerun alone, the
+  numbers above came out. The harness has to run one project at a time.
+- Not measured: run time, and any project that is not pure Python.
+
+### Assertion or crash (2026-12-09)
+
+Each caught change is now labelled: a test failed on an assertion (`AssertionError`, `pytest.fail`, a missing
+`pytest.raises`), or the changed code only raised something else. `CriterionResult.assertion_score` is the share of the
+weight caught by an assertion. Same 12 criteria, same method as above:
+
+| Project | Criterion | Real, all caught | Real, by assertion | No asserts, all | No asserts, by assertion |
+|---|---|---|---|---|---|
+| cart_fixed | R1 | 91% | 91% | 0% | 0% |
+| | R2 | 82% | 82% | 0% | 0% |
+| | R3 | 75% | **25%** | 50% | 0% |
+| humanize | naturalsize | 97% | 90% | 14% | 0% |
+| | intcomma | 79% | 64% | 25% | 0% |
+| | ordinal | 88% | 87% | 13% | 0% |
+| | natural_list | 95% | 75% | 25% | 0% |
+| | apnumber | 93% | 78% | 36% | 0% |
+| python-semver | bump | 74% | 55% | 40% | 7% |
+| | compare | 69% | 44% | 32% | 6% |
+| | format | 58% | 34% | 26% | 0% |
+| | match | 68% | 30% | 42% | 4% |
+
+- Tests with the assertions removed score 0 to 7% by assertion. Real tests score 25 to 91%. The gap (7 against 25) is
+  wider than with the plain score (50 against 58), so this is the better signal for "the tests check something".
+- It cannot replace the plain score. A real test can fail by a crash legitimately: in cart R3, dropping a `not` makes the
+  code raise before the test's assertion is reached, and the test does notice. Judging by assertions alone would put R3
+  at 25% and semver "match" at 30%, which are good tests. So a crash still counts as caught, and is reported
+  ("N of the caught changes only made the code crash").
+- Rule added: a criterion is not proven unless at least 15% of the weight was caught by an assertion
+  (`ASSERTION_FLOOR`), on top of the 60% bar. The floor sits between 7% and 25%. It would only change a verdict for tests
+  that reach the bar through crashes alone, which this sample never did (the highest crash-only score was 50%), so
+  it is a guard for a case not yet seen in practice, not a measured improvement. Same limit as before: 12 criteria, 3
+  projects, criteria written by me.
+- Checked on the suites that assert through `unittest` methods and helper functions: python-slugify (3 criteria) scores
+  34 to 44% by assertion and python-tabulate (4 criteria) 30 to 68%, so those failures are classified as assertions
+  and the 15% floor does not touch them. (Their stripped control is meaningless, since there is no bare `assert` to
+  strip, and gives the same numbers as the real run.)
