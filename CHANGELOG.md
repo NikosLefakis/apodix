@@ -15,6 +15,8 @@ First version meant for other people. Compared with the 0.0.1 prototype:
   are left out of the working copies.
 - **GitHub Action** (`action.yml`) that posts and updates one pull request comment.
 - MCP server: `verify_done` and `suggest_tests` over stdio. Pings are answered during long checks.
+- The `verify_done` description tells agents to check a hint before adding `[in: ...]` and never to reword, drop or narrow a criterion.
+- README rewritten for the current state, with a Greek translation (`README.el.md`).
 - Package metadata for PyPI, `server.json` for the MCP Registry, release workflow with PyPI trusted publishing.
 - Known limits are unchanged: Python and pytest only, the 60% bar is not calibrated beyond 12 criteria, and a check
   takes seconds to minutes.
