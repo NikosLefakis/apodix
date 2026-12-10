@@ -23,25 +23,24 @@
 
 ## Δοκίμασέ το
 
-macOS και Linux:
+Εγκατέστησέ το στο περιβάλλον του Python project που θέλεις να ελέγξεις (Python 3.10 ή νεότερο):
+
+```bash
+python -m pip install apodix
+apodix init            # φτιάχνει ένα αρχικό criteria.md και τυπώνει τα επόμενα βήματα
+apodix verify .        # exit code 0 όταν κάθε κριτήριο είναι proven, αλλιώς 1
+```
+
+Για να δεις πρώτα τις κρίσεις στα demos που συνοδεύουν το repository, κάνε clone:
 
 ```bash
 git clone https://github.com/NikosLefakis/apodix && cd apodix
-python3 -m venv .venv
-.venv/bin/python -m pip install apodix
+python3 -m venv .venv && .venv/bin/python -m pip install apodix    # Windows: py -3.12 -m venv .venv, μετά .venv\Scripts\python -m pip install apodix
 .venv/bin/apodix verify demo/cart        # 1 από 3 proven. Δεν έχει τελειώσει.   (exit code 1)
 .venv/bin/apodix verify demo/cart_fixed  # 3 από 3 proven. Τελείωσε.             (exit code 0)
 ```
 
-Windows (PowerShell):
-
-```powershell
-git clone https://github.com/NikosLefakis/apodix; cd apodix
-py -3.12 -m venv .venv
-.venv\Scripts\python -m pip install apodix
-.venv\Scripts\apodix verify demo\cart        # 1 από 3 proven. Δεν έχει τελειώσει.   (exit code 1)
-.venv\Scripts\apodix verify demo\cart_fixed  # 3 από 3 proven. Τελείωσε.             (exit code 0)
-```
+Στα Windows οι εντολές είναι `.venv\Scripts\apodix verify demo\cart` και `demo\cart_fixed`.
 
 Το πρώτο demo είναι ένας agent που είπε «και οι 3 απαιτήσεις έτοιμες, 12 tests περνούν». Το δεύτερο είναι το ίδιο project
 αφού τα κενά επιστράφηκαν και διορθώθηκαν. Άλλες μορφές εξόδου: `--format md` (σχόλιο pull request) και

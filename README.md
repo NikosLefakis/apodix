@@ -25,25 +25,24 @@ acceptance criterion. It returns one of three verdicts:
 
 ## Try it
 
-macOS and Linux:
+Install it into the environment of the Python project you want to check (Python 3.10 or newer):
+
+```bash
+python -m pip install apodix
+apodix init            # creates a starter criteria.md and prints the next steps
+apodix verify .        # exit code 0 when every criterion is proven, 1 otherwise
+```
+
+To see the verdicts first on the bundled demos, clone the repository:
 
 ```bash
 git clone https://github.com/NikosLefakis/apodix && cd apodix
-python3 -m venv .venv
-.venv/bin/python -m pip install apodix
+python3 -m venv .venv && .venv/bin/python -m pip install apodix    # Windows: py -3.12 -m venv .venv, then .venv\Scripts\python -m pip install apodix
 .venv/bin/apodix verify demo/cart        # 1 of 3 proven. Not done yet.   (exit code 1)
 .venv/bin/apodix verify demo/cart_fixed  # 3 of 3 proven. Done.           (exit code 0)
 ```
 
-Windows (PowerShell):
-
-```powershell
-git clone https://github.com/NikosLefakis/apodix; cd apodix
-py -3.12 -m venv .venv
-.venv\Scripts\python -m pip install apodix
-.venv\Scripts\apodix verify demo\cart        # 1 of 3 proven. Not done yet.   (exit code 1)
-.venv\Scripts\apodix verify demo\cart_fixed  # 3 of 3 proven. Done.           (exit code 0)
-```
+On Windows the commands are `.venv\Scripts\apodix verify demo\cart` and `demo\cart_fixed`.
 
 The first demo is an agent that said "all 3 requirements done, 12 tests pass". The second is the same project after
 the gaps were sent back and fixed. Other output formats: `--format md` (a pull request comment) and `--format json`.
@@ -69,7 +68,7 @@ Apodix's own tests run with `python -m pytest` (about a minute, they run the dem
 
 The verdict comes from running code, never from a model's opinion.
 
-On your own project, `apodix init` creates a starter `criteria.md` (it never overwrites one) and prints the next steps.
+`apodix init` never overwrites an existing `criteria.md`.
 
 ### Tell it which functions a criterion is about
 
