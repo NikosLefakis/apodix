@@ -151,6 +151,10 @@ claude mcp add apodix -- apodix mcp
 χαμήλωσε το `max_mutants` (προεπιλογή 60 για τον agent) αν ο client κάνει timeout. Το repository περιέχει το `server.json`
 που χρειάζεται το MCP Registry· ο server είναι δημοσιευμένος ως `io.github.NikosLefakis/apodix`.
 
+### Μάθε τη ροή στον agent (skill)
+
+Το `skills/apodix/SKILL.md` είναι agent skill που εξηγεί τη ροή: πότε καλείται το `verify_done`, πώς διορθώνεται κάθε κρίση, και οι κανόνες που ο agent δεν επιτρέπεται να παραβιάσει (να μην ξαναδιατυπώνει, αφαιρεί ή στενεύει κριτήριο, να μην τρέχει `apodix lock`, να μην αδυνατίζει test). Αντίγραψε τον φάκελο στο `~/.claude/skills/apodix/` (ή στο `.claude/skills/apodix/` ενός project).
+
 ## Γνωστοί περιορισμοί
 
 - Η σύνδεση χρειάζεται marker. Το `apodix suggest` βοηθά, αλλά είναι ταίριασμα λέξεων: έλεγξε ό,τι γράφει.
@@ -186,7 +190,7 @@ claude mcp add apodix -- apodix mcp
 - `demo/cart/` έκπτωση καλαθιού όπου ο ισχυρισμός «τελείωσα» του agent δεν στέκει
 - `demo/cart_fixed/` το ίδιο project αφού διορθώθηκαν τα κενά
 - `tests/` tests για το ίδιο το Apodix
-- `action.yml` και `action_scripts/` το GitHub Action
+- `action.yml` και `action_scripts/` το GitHub Action, `skills/apodix/` το agent skill
 - `server.json` η περιγραφή για το MCP Registry, `.github/workflows/release.yml` το workflow δημοσίευσης στο PyPI
 - `.github/` CI (Linux, macOS, Windows, Python 3.10 και 3.12), templates για issues και PR, deploy της landing page
 - `docs/demo.svg` το κινούμενο demo παραπάνω, ξαναχτίζεται από την πραγματική έξοδο με `python tools/make_demo_svg.py`

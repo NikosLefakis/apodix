@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `skills/apodix/SKILL.md`: an agent skill for the check-fix-recheck loop and the rules an agent must not bend.
+
 ## 0.1.0 — 2026-12-09
 
 First version meant for other people. Compared with the 0.0.1 prototype:
