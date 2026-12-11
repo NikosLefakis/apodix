@@ -272,7 +272,10 @@ def verify(
     log("Running the full test suite…")
     full = run_pytest(project, [], timeout=300)
     total, passed = count_tests(full.output)
-    if total == 0 and "skipped" not in full.output:
+    # A project that has no tests yet is a normal starting point (every criterion is then missing); pytest then
+    # prints "no tests ran" and nothing about errors. Anything else with zero tests means pytest could not run.
+    nothing_to_run = total == 0 and "no tests ran" in full.output and not tests
+    if total == 0 and "skipped" not in full.output and not nothing_to_run:
         # Judging criteria against tests that never ran would say nothing true, so stop and show why
         shown = full.output.strip()[-1200:] or "(pytest printed nothing)"
         raise ValueError(

@@ -30,7 +30,9 @@ def render_text(report: Report, color: bool = False) -> str:
     out = [
         _paint(f"Read {len(report.results)} acceptance criteria from {report.criteria_file}", "dim", color),
     ]
-    if report.tests_total == report.tests_passed:
+    if report.tests_total == 0:
+        out.append(_paint("No tests found yet. Write tests and mark each with @pytest.mark.covers(\"R1\").", "dim", color))
+    elif report.tests_total == report.tests_passed:
         out.append(_paint(f"Ran {report.tests_total} tests, all passing", "dim", color))
     else:
         out.append(_paint(f"Ran {report.tests_total} tests, {report.tests_total - report.tests_passed} failing", "dim", color))
