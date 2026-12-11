@@ -18,7 +18,7 @@
 
 ![Το Apodix ελέγχει το demo cart: 1 από 3 κριτήρια αποδεδειγμένα, άρα η δουλειά δεν έχει τελειώσει](https://raw.githubusercontent.com/NikosLefakis/apodix/main/docs/demo.svg)
 
-**Η έκδοση 0.1.0 κυκλοφόρησε** στο [PyPI](https://pypi.org/project/apodix/) και στο [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.NikosLefakis%2Fapodix). Είναι επίσης καταχωρισμένο στο [mcprush](https://mcprush.com/nikoslefakis/apodix-mcp), έναν κατάλογο MCP τρίτου. Μόνο Python + pytest. Περίμενε ατέλειες: δες τους
+**Η έκδοση 0.1.1 κυκλοφόρησε** στο [PyPI](https://pypi.org/project/apodix/) και στο [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.NikosLefakis%2Fapodix). Είναι επίσης καταχωρισμένο στο [mcprush](https://mcprush.com/nikoslefakis/apodix-mcp), έναν κατάλογο MCP τρίτου. Μόνο Python + pytest. Περίμενε ατέλειες: δες τους
 [Γνωστούς περιορισμούς](#γνωστοί-περιορισμοί).
 
 ## Δοκίμασέ το
