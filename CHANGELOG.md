@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 — 2026-12-11
+
+Not released yet.
 
 - **Fixed:** a project with criteria but no tests yet stopped with `pytest ran no tests`. It now reports every criterion as missing (exit code 1). A pytest that cannot run still stops with an error.
 - `skills/apodix/SKILL.md`: an agent skill for the check-fix-recheck loop and the rules an agent must not bend.
