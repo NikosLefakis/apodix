@@ -6,9 +6,7 @@ Tests that execute code but assert nothing can only catch changes that crash. A 
 """
 import ast
 import json
-import shutil
 import sys
-import tempfile
 from pathlib import Path
 
 from apodix import verify as V
