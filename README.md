@@ -21,7 +21,7 @@ acceptance criterion. It returns one of three verdicts:
 
 ![Apodix checking the demo cart: 1 of 3 criteria proven, so the work is not done yet](https://raw.githubusercontent.com/NikosLefakis/apodix/main/docs/demo.svg)
 
-**Version 0.1.0 is released** on [PyPI](https://pypi.org/project/apodix/) and the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.NikosLefakis%2Fapodix). Python + pytest only. Expect rough edges: see [Known limits](#known-limits).
+**Version 0.1.0 is released** on [PyPI](https://pypi.org/project/apodix/) and the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.NikosLefakis%2Fapodix). It is also listed on [mcprush](https://mcprush.com/nikoslefakis/apodix-mcp), a third-party MCP directory. Python + pytest only. Expect rough edges: see [Known limits](#known-limits).
 
 ## Try it
 
