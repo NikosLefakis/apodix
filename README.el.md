@@ -192,7 +192,7 @@ claude mcp add apodix -- apodix mcp
 - `tests/` tests για το ίδιο το Apodix
 - `action.yml` και `action_scripts/` το GitHub Action, `skills/apodix/` το agent skill
 - `server.json` η περιγραφή για το MCP Registry, `.github/workflows/release.yml` το workflow δημοσίευσης στο PyPI
-- `.github/` CI (Linux, macOS, Windows, Python 3.10 και 3.12), templates για issues και PR, deploy της landing page
+- `.github/` CI (Linux και Windows σε Python 3.10 και 3.12, macOS σε 3.12 ως μη αποκλειστικός έλεγχος), templates για issues και PR, deploy της landing page
 - `docs/demo.svg` το κινούμενο demo παραπάνω, ξαναχτίζεται από την πραγματική έξοδο με `python tools/make_demo_svg.py`
 - `tools/calibrate.py` το harness πίσω από τις σημειώσεις βαθμονόμησης (τρέχ' το σε ένα project τη φορά)
 - `site/index.html` η landing page, `brand/` λογότυπο και οδηγός brand, `docs/RESEARCH.md` σημειώσεις αγοράς και βαθμονόμησης

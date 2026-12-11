@@ -188,7 +188,7 @@ It has been run inside Claude Code Desktop once and through a scripted stdio ses
 - `tests/` tests for Apodix itself
 - `action.yml` and `action_scripts/` the GitHub Action, `skills/apodix/` the agent skill
 - `server.json` the MCP Registry description, `.github/workflows/release.yml` the PyPI release workflow
-- `.github/` CI (Linux, macOS, Windows, Python 3.10 and 3.12), issue and PR templates, landing page deploy
+- `.github/` CI (Linux and Windows on Python 3.10 and 3.12, macOS on 3.12 as a non-blocking check), issue and PR templates, landing page deploy
 - `docs/demo.svg` the animated demo above, rebuilt from the real output with `python tools/make_demo_svg.py`
 - `tools/calibrate.py` the harness behind the calibration notes (run it on one project at a time)
 - `site/index.html` landing page, `brand/` logo and brand guidelines, `docs/RESEARCH.md` market and calibration notes

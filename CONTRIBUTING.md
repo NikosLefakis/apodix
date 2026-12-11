@@ -65,7 +65,7 @@ Try it by hand:
 2. Add or update a test. `tests/test_demo.py` shows the expected verdicts for the demos, so a change that
    moves them needs an explanation.
 3. Sign off each commit with `git commit -s` (see Licence below).
-4. Run `python -m pytest -q` locally. CI runs the same on Linux, macOS and Windows with Python 3.10 and 3.12.
+4. Run `python -m pytest -q` locally. CI runs the same on Linux and Windows with Python 3.10 and 3.12, and on macOS with 3.12 (the macOS job does not block a merge, because those runners are often unavailable).
 5. For the landing page, keep English in the HTML and Greek in `site/js/i18n.js` in the same change.
 
 ## Reporting a bug
