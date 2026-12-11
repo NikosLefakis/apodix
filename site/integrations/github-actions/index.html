@@ -19,10 +19,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python -m pip install -r requirements.txt
-      - uses: NikosLefakis/apodix@v0.1.0
+      - uses: NikosLefakis/apodix@v0.1.1
         with:
           project: .</pre><p>The action uses the Python interpreter and dependencies installed by earlier steps unless you provide its <code>python-version</code> input. It can fail the job when criteria remain unproven or missing; set <code>fail-on-unproven: "false"</code> to report without failing.</p>
-<div class="callout"><strong>Pinning:</strong> The example uses the released <code>v0.1.0</code> tag. The action is not published to the GitHub Marketplace. A tag can be moved, so for the strictest repeatability pin a full commit SHA and update that pin deliberately.</div>
+<div class="callout"><strong>Pinning:</strong> The example uses the released <code>v0.1.1</code> tag. The action is not published to the GitHub Marketplace. A tag can be moved, so for the strictest repeatability pin a full commit SHA and update that pin deliberately.</div>
 <h2>Read the report</h2><p>Apodix checks marked tests by changing relevant code in a scratch copy and rerunning them. The Markdown report appears in the Actions job summary. With <code>pull-requests: write</code>, the action also posts one comment that it updates on subsequent pushes. Pull requests from forks receive a read-only token, so the report remains in the job summary there.</p>
 <h2>Understand the result</h2><p>Proven means the linked tests catch enough relevant changes under the configured score. Unproven means the test evidence is weak; missing means no test is linked to that criterion. These results measure whether tests guard stated requirements, not whether the entire application is correct.</p>
 <div class="cta">See <a href="../../guides/verify-ai-generated-code/">how Apodix verifies AI-generated code</a>, or install the package from <a href="https://pypi.org/project/apodix/">PyPI</a>.</div></article></main><footer class="footer"><div class="wrap"><span>Apodix · Open source · MIT License</span><span><a href="https://github.com/NikosLefakis/apodix">GitHub</a> · <a href="../../">Home</a></span></div></footer></body></html>

@@ -119,7 +119,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python -m pip install -r requirements.txt   # your project's own dependencies and pytest
-      - uses: NikosLefakis/apodix@v0.1.0
+      - uses: NikosLefakis/apodix@v0.1.1
         with:
           project: .
 ```
@@ -130,7 +130,7 @@ comment on the pull request up to date (it updates it instead of adding a new on
 work is not done; set `fail-on-unproven: "false"` to only report. Other inputs: `criteria`, `min-score`,
 `max-mutants`, `python-version`, `comment`. Pull requests from forks get a read-only token, so there the report stays
 in the job summary. Your project's dependencies must already be installed: the action only installs Apodix and
-pytest. It is not published to the Marketplace. Use the released `@v0.1.0` tag, or pin a full commit SHA for repeatable builds. It has been tested with a stub of the GitHub CLI and on the cart demo
+pytest. It is not published to the Marketplace. Use the released `@v0.1.1` tag, or pin a full commit SHA for repeatable builds. It has been tested with a stub of the GitHub CLI and on the cart demo
 locally, not yet on a real runner.
 
 ### Let the agent check its own work (MCP)
